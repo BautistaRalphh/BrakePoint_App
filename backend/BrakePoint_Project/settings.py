@@ -70,6 +70,8 @@ CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
     "http://103.231.240.148:32010",
+    "http://altdsidccf.dlsu.edu.ph:15010",
+    "http://altdsidccf.dlsu.edu.ph:13010"
 ]
 
 SESSION_COOKIE_SAMESITE = None 
@@ -177,28 +179,28 @@ else:
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
 # SQLite (local development fallback)
-# DATABASES = {
-#     "default": {
-#         "ENGINE": "django.db.backends.sqlite3",
-#         "NAME": BASE_DIR / "db.sqlite3",
-#     }
-# }
+#DATABASES = {
+#    "default": {
+#        "ENGINE": "django.db.backends.sqlite3",
+#        "NAME": BASE_DIR / "db.sqlite3",
+#    }
+#}
 
 # TiDB Cloud Serverless (shared database)
 DATABASES = {
-    "default": {
-        "ENGINE": os.getenv("DB_ENGINE", "django.db.backends.mysql"),
-        "NAME": os.getenv("DB_NAME", "defaultdb"),
-        "USER": os.getenv("DB_USER", ""),
-        "PASSWORD": os.getenv("DB_PASSWORD", ""),
-        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
-        "PORT": os.getenv("DB_PORT", "4000"),
-        "OPTIONS": {
-            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
-            **_ssl_options,
-        },
-    }
-}
+     "default": {
+         "ENGINE": os.getenv("DB_ENGINE", "django.db.backends.mysql"),
+         "NAME": os.getenv("DB_NAME", "defaultdb"),
+         "USER": os.getenv("DB_USER", ""),
+         "PASSWORD": os.getenv("DB_PASSWORD", ""),
+         "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+         "PORT": os.getenv("DB_PORT", "4000"),
+         "OPTIONS": {
+             "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+             **_ssl_options,
+         },
+     }
+ }
 
 
 # Password validation
@@ -228,6 +230,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
